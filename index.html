@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Segmentation Analytics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Chart.js and the zoom plugin for powerful visualizations -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="background-glows">
+        <div class="glow glow-1"></div>
+        <div class="glow glow-2"></div>
+        <div class="glow glow-3"></div>
+    </div>
+
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-icon">
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2.5" fill="none">
+                        <path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path>
+                        <path d="M22 12A10 10 0 0 0 12 2v10z"></path>
+                    </svg>
+                </div>
+                <h2>Aura Segment</h2>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <a href="#" class="menu-item active" data-section="overview">
+                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none">
+                        <rect x="3" y="3" width="7" height="9" rx="1"></rect>
+                        <rect x="14" y="3" width="7" height="5" rx="1"></rect>
+                        <rect x="14" y="12" width="7" height="9" rx="1"></rect>
+                        <rect x="3" y="16" width="7" height="5" rx="1"></rect>
+                    </svg>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="menu-item" data-section="explorer">
+                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="22" y1="12" x2="18" y2="12"></line>
+                        <line x1="6" y1="12" x2="2" y2="12"></line>
+                        <line x1="12" y1="6" x2="12" y2="2"></line>
+                        <line x1="12" y1="22" x2="12" y2="18"></line>
+                    </svg>
+                    <span>Interactive Map</span>
+                </a>
+                <a href="#" class="menu-item" data-section="strategies">
+                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none">
+                        <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                        <polyline points="17 6 23 6 23 12"></polyline>
+                    </svg>
+                    <span>Strategies</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="pipeline-status">
+                    <span class="status-indicator online"></span>
+                    <span class="status-text">Data Pipeline Sync</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Topbar Header -->
+            <header class="top-header">
+                <div class="header-title">
+                    <span class="header-tagline">Behavioral AI Analytics</span>
+                    <h1>Customer Segmentation Analysis</h1>
+                </div>
+                <div class="header-controls">
+                    <div class="data-file-info">
+                        <span class="label">Active Dataset:</span>
+                        <span class="value">Mall_Customers.csv</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Metrics Overview Cards -->
+            <section class="metrics-grid">
+                <div class="metric-card">
+                    <div class="card-icon gradient-blue">
+                        <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                    </div>
+                    <div class="card-data">
+                        <span class="card-label">Total Customers</span>
+                        <h3 id="metric-total-customers">--</h3>
+                        <span class="card-trend upward">Ready for marketing</span>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="card-icon gradient-purple">
+                        <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none">
+                            <line x1="12" y1="1" x2="12" y2="23"></line>
+                            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                        </svg>
+                    </div>
+                    <div class="card-data">
+                        <span class="card-label">Avg. Annual Income</span>
+                        <h3 id="metric-avg-income">--</h3>
+                        <span class="card-trend neutral">k$ / Year</span>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="card-icon gradient-emerald">
+                        <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                    </div>
+                    <div class="card-data">
+                        <span class="card-label">Avg. Spending Score</span>
+                        <h3 id="metric-avg-spending">--</h3>
+                        <span class="card-trend upward">Scale 1-100</span>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="card-icon gradient-pink">
+                        <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>
+                    </div>
+                    <div class="card-data">
+                        <span class="card-label">Average Customer Age</span>
+                        <h3 id="metric-avg-age">--</h3>
+                        <span class="card-trend neutral">Years old</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Main Work Panels -->
+            <div class="dashboard-grid">
+                <!-- Left Panel: Configurations & Elbow Model -->
+                <div class="grid-col panel-controls glass-card">
+                    <div class="panel-header">
+                        <h2>Analytics Controls</h2>
+                        <span class="badge">Model Options</span>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label for="gender-filter">Filter by Gender</label>
+                        <select id="gender-filter" class="custom-select">
+                            <option value="All">All Genders</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <label>Filter by Age Range (<span id="age-range-val">18-70</span>)</label>
+                        <div class="range-slider-container">
+                            <input type="range" id="age-filter-min" min="18" max="70" value="18" class="slider">
+                            <input type="range" id="age-filter-max" min="18" max="70" value="70" class="slider">
+                            <div class="slider-track-fill"></div>
+                        </div>
+                    </div>
+
+                    <hr class="panel-divider">
+
+                    <div class="panel-header" style="margin-top: 15px;">
+                        <h2>Model Validation</h2>
+                        <span class="badge">WCSS & Silhouette</span>
+                    </div>
+                    <p class="panel-description">Elbow curve showing optimal clusters based on Within-Cluster Sum of Squares (Inertia) vs Silhouette Score.</p>
+                    <div class="chart-wrapper">
+                        <canvas id="elbowChart"></canvas>
+                    </div>
+                    <div class="metric-footer-callout">
+                        <div class="icon">💡</div>
+                        <div>Optimal <strong>k = 5</strong> has peak Silhouette value of <strong>0.55</strong>.</div>
+                    </div>
+                </div>
+
+                <!-- Right Panel: Main Interactive Scatter Plot -->
+                <div class="grid-col panel-chart glass-card">
+                    <div class="panel-header">
+                        <h2>Behavioral Map: Income vs. Spending</h2>
+                        <div class="chart-legend-custom" id="custom-legend">
+                            <!-- Dynamic cluster color dots will appear here -->
+                        </div>
+                    </div>
+                    <div class="scatter-chart-container">
+                        <canvas id="scatterChart"></canvas>
+                    </div>
+                    <div class="scatter-help-text">
+                        Hover over customer data points to view specific details. Centroids (<span style="font-weight: bold; color: var(--color-text-bright);">✖</span>) show the center of behavior groups.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cluster Profiler Section -->
+            <section class="section-container">
+                <div class="section-header">
+                    <h2>Customer Personas & Strategies</h2>
+                    <p>Select a cohort segment below to review demographics and marketing recommendations.</p>
+                </div>
+
+                <div class="cohorts-grid" id="cohorts-list">
+                    <!-- Dynamic cohort cards will load here -->
+                </div>
+
+                <!-- Segment Strategy Focus Area -->
+                <div class="segment-strategy-board glass-card hidden" id="strategy-details-board">
+                    <div class="board-header">
+                        <div class="title-area">
+                            <span class="cohort-tag" id="board-segment-percentage">--</span>
+                            <h2 id="board-segment-name">Select a cohort</h2>
+                            <p id="board-segment-label">Details and custom activation strategy</p>
+                        </div>
+                        <div class="board-metrics">
+                            <div class="b-metric">
+                                <span class="b-label">Avg. Income</span>
+                                <span class="b-value" id="board-avg-income">--</span>
+                            </div>
+                            <div class="b-metric">
+                                <span class="b-label">Avg. Spend Score</span>
+                                <span class="b-value" id="board-avg-spend">--</span>
+                            </div>
+                            <div class="b-metric">
+                                <span class="b-label">Avg. Age</span>
+                                <span class="b-value" id="board-avg-age">--</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="board-content">
+                        <!-- Demographics profile breakdown -->
+                        <div class="content-left">
+                            <h3>Segment Demographics</h3>
+                            <div class="demographics-grid">
+                                <div class="demo-card">
+                                    <span class="demo-title">Gender Balance</span>
+                                    <div class="gender-bar-wrapper">
+                                        <div class="gender-bar male" id="board-gender-male-bar" style="width: 50%;"></div>
+                                        <div class="gender-bar female" id="board-gender-female-bar" style="width: 50%;"></div>
+                                    </div>
+                                    <div class="gender-labels">
+                                        <span class="male-txt">Male: <strong id="board-gender-male-pct">50%</strong></span>
+                                        <span class="female-txt">Female: <strong id="board-gender-female-pct">50%</strong></span>
+                                    </div>
+                                </div>
+                                <div class="demo-card">
+                                    <span class="demo-title">Age Segment Bias</span>
+                                    <div class="age-bias-indicator">
+                                        <div class="dial-center" id="board-age-bias-value">--</div>
+                                        <span class="indicator-label" id="board-age-bias-desc">Average Age</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Actionable Strategy Checklist -->
+                        <div class="content-right">
+                            <h3>Business Activation Strategy</h3>
+                            <div class="strategy-callout" id="board-strategy-text">
+                                Select a customer group above to read their personalized strategy card.
+                            </div>
+                            
+                            <ul class="strategy-checklist">
+                                <li>
+                                    <span class="check-box">✓</span>
+                                    <span>Personalize email campaigns for this profile.</span>
+                                </li>
+                                <li>
+                                    <span class="check-box">✓</span>
+                                    <span>Adjust promotional discounts to match purchase elasticities.</span>
+                                </li>
+                                <li>
+                                    <span class="check-box">✓</span>
+                                    <span>Monitor retention rates weekly.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
