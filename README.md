@@ -64,7 +64,6 @@ You can access the dashboard in three ways:
     python -m http.server 8000
     ```
     *   **To access on this computer**: Open [http://localhost:8000](http://localhost:8000) in your browser.
-    *   **Note on Mobile Access**: Accessing via local IP (e.g., `http://192.168.1.4:8000`) can sometimes fail if your computer's firewall blocks incoming connections or your Wi-Fi router has access point isolation enabled. If this occurs, use the online GitHub Pages link above.
 
 ---
 
