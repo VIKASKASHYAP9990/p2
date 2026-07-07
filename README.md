@@ -50,13 +50,21 @@ python segment.py
 This updates the JSON model data and saves a clustered CSV spreadsheet.
 
 ### 3. Open the Interactive Dashboard
-A local HTTP server is running to display the dashboard. You can access it by going to:
-[http://localhost:8000/index.html](http://localhost:8000/index.html)
+You can access the dashboard in three ways:
 
-If the server has stopped, restart it in this folder using Python:
-```bash
-python -m http.server 8000
-```
+1.  **Online (Recommended for Mobile/Other Devices)**:
+    Access the live deployed site directly on any device:
+    👉 **[https://vikaskashyap9990.github.io/p2/](https://vikaskashyap9990.github.io/p2/)**
+
+2.  **Directly in Browser**: Double-click `index.html` or open it with any web browser.
+3.  **Using a Local HTTP Server** (For local development):
+    Run the server in this folder using Python:
+    ```bash
+    # Run the server on port 8000 (or another port if 8000 is occupied by another project):
+    python -m http.server 8000
+    ```
+    *   **To access on this computer**: Open [http://localhost:8000](http://localhost:8000) in your browser.
+    *   **Note on Mobile Access**: Accessing via local IP (e.g., `http://192.168.1.4:8000`) can sometimes fail if your computer's firewall blocks incoming connections or your Wi-Fi router has access point isolation enabled. If this occurs, use the online GitHub Pages link above.
 
 ---
 
